@@ -1,0 +1,7 @@
+
+[mcp_servers.linear]
+url = "https://mcp.linear.app/mcp"
+bearer_token_env_var = "LINEAR_API_KEY"
+
+# Optional: prompt for approval before Codex modifies or creates issues
+#default_tools_approval_mode = "writes"
