@@ -82,7 +82,7 @@ aside {
   width: 68%;
   margin: 0 auto 5vh;
 }
-footer {
+footer > div {
   display: flex;
   justify-content: center;
   align-items: center;
@@ -96,4 +96,8 @@ kbd {
   border: 2px solid #bc8849;
   padding: 0 0.4em 0.1em;
   border-radius: 4px;
+}
+
+footer > div + div {
+  margin-top: 1.5vh;
 }
