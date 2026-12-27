@@ -12,7 +12,7 @@ workspace:
   root: $SYMPHONY_WORKSPACE_ROOT
 hooks:
   after_create: |
-    git clone https://github.com/xpmatteo/pool-of-reimagination.git .
+    git clone --config 'credential.https://github.com.helper=!gh auth git-credential' https://github.com/xpmatteo/pool-of-reimagination.git .
 agent:
   max_concurrent_agents: 1
   max_turns: 10
