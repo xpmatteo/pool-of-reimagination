@@ -12,17 +12,27 @@ const observations = {
 }
 const scene = document.querySelector<HTMLCanvasElement>('#scene')!
 function render(facing: Facing) {
-  paint(scene, facing, north)
+  paint(scene, paintings[facing])
   scene.setAttribute('aria-label', `Lastshore courtyard facing ${facing}`)
   document.querySelector('strong')!.textContent = facing
   document.querySelector('p')!.textContent = observations[facing]
 }
 
-let facing: Facing = 'North'
-const north = new Image()
-north.src = '/north.png'
-await north.decode()
+function painting(src: string) {
+  const image = new Image()
+  image.src = src
+  return image
+}
 
+const paintings: Record<Facing, HTMLImageElement> = {
+  North: painting('/north.png'),
+  East: painting('/east.png'),
+  South: painting('/south.png'),
+  West: painting('/west.png'),
+}
+await Promise.all(Object.values(paintings).map((image) => image.decode()))
+
+let facing: Facing = 'North'
 ornament()
 render(facing)
 listen((step) => {

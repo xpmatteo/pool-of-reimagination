@@ -28,11 +28,9 @@ Run `npm run preflight` to typecheck, run Vitest, build, and check the built
 game in Chromium. Playwright starts its own preview server on port 4173.
 The game needs no credentials, backend, or external game files.
 
-The [four views and rotation recording](docs/evidence/) show the first
-courtyard. See the [north gate trial](docs/evidence/gate/) for
-the updated local painting, its prompt and browser comparisons. The other
-three views use original Canvas drawing code in [src/art.ts](src/art.ts)
-and [src/pixels.ts](src/pixels.ts). The live text uses
+See the [courtyard rotation](docs/evidence/rotation/) for all four paintings,
+browser comparisons and generation notes. The [north gate trial](docs/evidence/gate/)
+explains the canvas resolution and framing. The live text uses
 Jersey 10 from Fontsource under the [SIL Open Font License](public/jersey-10-license.txt).
 
 ## Running Symphony locally
