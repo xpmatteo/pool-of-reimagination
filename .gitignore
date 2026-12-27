@@ -5,3 +5,5 @@
 node_modules/
 dist/
 .symphony/
+test-results/
+playwright-report/

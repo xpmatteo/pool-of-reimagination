@@ -4,11 +4,35 @@ A party of six adventurers explores a Bronze Age kingdom as the sea retreats. Th
 
 The design combines first-person grid exploration, automatic mapping and turn-based tactical combat. The first adventure will use a small set of Basic Roleplaying mechanics, with RuneQuest second edition as the reference for later additions such as strike ranks and hit locations.
 
-This project is also an experiment in building a game with [Symphony](https://github.com/openai/symphony). Development is at the planning stage. All code, maps, writing and artwork will be original.
+This project is also an experiment in building a game with [Symphony](https://github.com/openai/symphony). The first playable scene is Lastshore courtyard.
 
 ![Exploration concept showing the bronze gates of Lastshore](docs/concept-art/lastshore-north.png)
 
 *Exploration concept, including the future party roster.* See the [game design](docs/GAME_DESIGN.md), [art direction](docs/ART_DIRECTION.md) and [architecture](docs/ARCHITECTURE.md).
+
+## Playing locally
+
+Use Node 22.12+ on the 22.x line, Node 24, or Node 26 with npm. From a clean checkout run
+
+```sh
+npm ci
+npx playwright install chromium
+npm run dev
+```
+
+Open the local URL printed by Vite. You start facing north. Press ← or → to
+turn a quarter turn in place. Holding a key does not repeat the turn.
+Walking and the party roster are still to come.
+
+Run `npm run preflight` to typecheck, run Vitest, build, and check the built
+game in Chromium. Playwright starts its own preview server on port 4173.
+The game needs no credentials, backend, or external game files.
+
+The [four views and rotation recording](docs/evidence/) show the first
+courtyard. The temporary pixel art is original Canvas drawing code in
+[src/art.ts](src/art.ts) and [src/pixels.ts](src/pixels.ts), using the
+north concept above for composition and palette. The live text uses
+Jersey 10 from Fontsource under the [SIL Open Font License](public/jersey-10-license.txt).
 
 ## Running Symphony locally
 

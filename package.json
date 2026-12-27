@@ -1,0 +1,22 @@
+{
+  "name": "lastshore",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run src",
+    "build": "vite build",
+    "preflight": "npm run typecheck && npm test && npm run build && playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^26.6.12",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  },
+  "dependencies": {
+    "@fontsource/jersey-10": "^6.0.0"
+  }
+}
