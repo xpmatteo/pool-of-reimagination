@@ -50,7 +50,20 @@ export function ornament() {
   box(white, 44, 43, 3, 2)
 }
 
-export function paint(canvas: HTMLCanvasElement, facing: Facing) {
+export function paint(canvas: HTMLCanvasElement, facing: Facing, north: HTMLImageElement) {
+  if (facing === 'North') {
+    canvas.width = north.naturalWidth
+    canvas.height = north.naturalHeight
+    canvas.getContext('2d')!.drawImage(north, 0, 0)
+    return
+  }
+
+  paintProcedural(canvas, facing)
+}
+
+function paintProcedural(canvas: HTMLCanvasElement, facing: Exclude<Facing, 'North'>) {
+  canvas.width = 360
+  canvas.height = 248
   const brush = pixels(canvas)
   const { box, oval, line, poly, pick, flecks } = brush
   const west = facing === 'West',
@@ -71,7 +84,7 @@ export function paint(canvas: HTMLCanvasElement, facing: Facing) {
       })
       box('rgb(' + rgb.join(',') + ')', 0, y, 360, 4)
     }
-    const offset = { North: 0, East: 34, South: -20, West: 55 }[facing]
+    const offset = { East: 34, South: -20, West: 55 }[facing]
     if (west) {
       oval('#ffdc94', 207, 70, 30)
       oval(white, 207, 70, 24)
@@ -246,104 +259,6 @@ export function paint(canvas: HTMLCanvasElement, facing: Facing) {
     }
   }
 
-  function gate() {
-    wall(0, 123, 360, 54)
-    wall(110, 15, 168, 164, '#c55939')
-    for (let y = 18; y < 178; y += 14) {
-      box('#792f3066', 110, y, 168, 1)
-      for (let x = 112 + (y % 28); x < 276; x += 32) box('#792f3088', x, y, 1, 14)
-    }
-    for (let x = 114; x < 278; x += 30) {
-      poly('#68243199', x, 13, x + 9, 13, x + 20, 29, x + 9, 29)
-      box(rust, x, 9, 11, 10)
-      box('#f4854b', x, 8, 9, 8)
-      box(gold, x, 8, 9, 2)
-    }
-    frieze(122, 33, 8)
-    frieze(113, 124, 9)
-    box(rust, 135, 58, 118, 121)
-    box(ink, 139, 61, 110, 118)
-    box('#855137', 143, 64, 104, 114)
-    for (let i = 0; i < 720; i++) {
-      box(
-        ['#276461', '#36847c', '#b57943', '#4e5143', '#69a18a'][pick(5)],
-        144 + pick(99),
-        65 + pick(106),
-        1 + pick(4),
-        2 + pick(6),
-      )
-    }
-    flecks(144, 65, 101, 110, 490)
-    for (let x = 144; x < 246; x += 2) box('#ffedc784', x, 80 + pick(4), 2, pick(6))
-    for (let i = 0; i < 16; i++) {
-      const a = (i * Math.PI) / 8,
-        x = Math.cos(a),
-        y = Math.sin(a)
-      for (const s of [-1, 1])
-        poly(
-          s === 1 ? gold : '#a0582b',
-          195 + 21 * x,
-          110 + 21 * y,
-          195 + 45 * x,
-          110 + 45 * y,
-          195 + 25 * x - 5 * s * y,
-          110 + 25 * y + 5 * s * x,
-        )
-    }
-    for (const r of [28, 22, 14]) {
-      oval('#47292a', 196, 112, r + 1)
-      oval('#9b532c', 195, 110, r)
-      oval('#ffda79', 194, 109, r - 1)
-      oval(r === 14 ? '#e39135' : '#557063', 195, 110, r - 3)
-    }
-    oval(gold, 192, 107, 7)
-    oval(cream, 189, 104, 3)
-    box(ink, 193, 63, 3, 115)
-    box(gold, 196, 64, 1, 113)
-    for (const x of [147, 241, 188, 201]) {
-      for (let y = 69; y <= 174; y += 13) {
-        if (y > 75 && y < 167 && (x === 188 || x === 201)) continue
-        oval(ink, x + 1, y + 1, 3)
-        oval(gold, x, y, 2)
-        box(white, x - 1, y - 1, 2, 1)
-      }
-    }
-    for (const x of [174, 215]) {
-      oval(ink, x + 1, 153, 9)
-      oval(gold, x, 151, 7)
-      oval(ink, x, 151, 5)
-      oval('#ae592c', x, 144, 4)
-      oval('#ffd275', x - 1, 143, 3)
-      box(white, x - 2, 141, 2, 2)
-    }
-    poly('#a58a89', 0, 39, 76, 101, 76, 182, 0, 226)
-    flecks(0, 104, 73, 78, 160)
-    poly(rust, 28, 106, 52, 115, 52, 143, 28, 140)
-    poly(ink, 31, 110, 48, 116, 48, 140, 31, 137)
-    for (let i = 0; i < 5; i++) line('#ffcf89', 15, 95 + i * 7, 27, 112 + i * 7, 1)
-    poly(cream, 278, 86, 360, 15, 360, 221, 278, 182)
-    flecks(281, 86, 79, 98, 165)
-    poly(ink, 318, 94, 351, 72, 351, 214, 318, 199)
-    for (let i = 0; i < 10; i++) {
-      const y = 95 - i * 2
-      box(i % 2 ? '#f5bc76' : white, 317 + i * 4, y, 4, 46)
-      box(blue, 317 + i * 4, y + 34, 4, 5)
-    }
-    line('#d08854', 315, 92, 357, 70, 3)
-    line('#92533c', 317, 148, 317, 197, 3)
-    line('#784034', 349, 133, 349, 212, 3)
-    poly('#ecad77', 309, 202, 350, 219, 360, 219, 319, 197)
-    line(white, 310, 202, 350, 219, 2)
-    vine(315, 57, 38)
-    vine(301, 67, 48)
-    post(69, 89, 118)
-    post(6, 89, 144)
-    reeds(-5, 58, 70, 34)
-    jar(43, 209, 17)
-    jar(84, 193, 10)
-    jar(300, 192, 12)
-  }
-
   function workshop() {
     wall(0, 91, 360, 90)
     wall(43, 35, 274, 147, '#dc8853')
@@ -513,6 +428,6 @@ export function paint(canvas: HTMLCanvasElement, facing: Facing) {
 
   coast()
   paving()
-  const views = { North: gate, East: workshop, South: shrine, West: drownedRoofs }
+  const views = { East: workshop, South: shrine, West: drownedRoofs }
   views[facing]()
 }

@@ -24,6 +24,8 @@ for (const viewport of [
       await expect(page.locator('h1')).toHaveText('Lastshore · Courtyard')
       for (const part of ['#scene', 'section', 'footer', 'p'])
         await expect(page.locator(part)).toBeInViewport({ ratio: 1 })
+      await expect(scene).toHaveJSProperty('width', heading === 'North' ? 1512 : 360)
+      await expect(scene).toHaveJSProperty('height', heading === 'North' ? 1040 : 248)
       const capture = await scene.screenshot()
       expect(captures.some((previous) => previous.equals(capture))).toBe(false)
       captures.push(capture)
