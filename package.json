@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "vite",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run src",
+    "test": "vitest run src && node --test scripts/symphony-report.test.mjs",
     "build": "vite build",
     "preflight": "npm run typecheck && npm test && npm run build && playwright test"
   },

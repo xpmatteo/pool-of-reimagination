@@ -54,3 +54,27 @@ polls every 30 seconds and runs one worker at a time. In Progress is also
 active. Review the PR or blocker in In Review. Return feedback with Todo,
 or merge and mark Done after review. Terminal states can remove the issue
 clone, so check that work is pushed before closing.
+
+### Reporting on Symphony runs
+
+Run `./scripts/symphony-report` from the main checkout. Use `--offline` to skip
+GitHub or export numeric seconds and USD with
+`./scripts/symphony-report --csv > .symphony/report.csv`.
+The report reads retained Symphony logs and only the matching Codex threads
+in `$CODEX_HOME` (default `~/.codex`). It works while Symphony is stopped.
+Keep exports private. Log rotation or deleted sessions can leave gaps.
+
+- Attempts count worker starts, including failed launches. Worker time sums
+  attempts through finish or stop, excluding retry delays. It includes setup
+  and failed starts. An unfinished attempt leaves worker time blank.
+- Time to PR and time to merge both start at the first worker attempt.
+  Review spans first PR creation to first merge, including any rework.
+  The latest 1,000 GitHub PRs are matched by `symphony/MAT-N` branch,
+  including hyphenated suffixes. Missing values appear as dashes or empty CSV cells.
+- Tokens cover the main worker threads. Estimated USD uses
+  [standard API rates](https://developers.openai.com/api/docs/pricing/) for
+  GPT-6.3 Astra as of 2026-12-27. Per million uncached input, cached input
+  and output tokens the rates are $8/$0.40/$40, or $16/$0.80/$60 above
+  272,000 input tokens per request. Estimates exclude image generation fees
+  and separate approval agents. Actual subscription charges can differ.
+  Unsupported models, cache writes or incomplete usage leave cost blank.

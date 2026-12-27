@@ -1,0 +1,154 @@
+#!/usr/bin/env node
+import { execFileSync } from 'node:child_process'
+import { createReadStream, existsSync, readdirSync } from 'node:fs'
+import { homedir } from 'node:os'
+import { join, resolve } from 'node:path'
+import { createInterface } from 'node:readline'
+import { fileURLToPath } from 'node:url'
+
+const root = fileURLToPath(new URL('../', import.meta.url))
+const lines = path => createInterface({ input: createReadStream(path), crlfDelay: Infinity })
+
+export async function attempts(dir) {
+  const runs = []
+  const active = new Map()
+  const files = readdirSync(dir).filter(name => /^symphony\.log\.\d+$/.test(name))
+  const events = []
+  for (const file of files) {
+    for await (const line of lines(join(dir, file))) {
+      if (/ info: (Starting worker attempt|Codex session started|Agent task finished|Issue moved to non-active state)/.test(line)) {
+        events.push({ time: Date.parse(line.split(' ')[0]), line })
+      }
+    }
+  }
+  for (const { time, line } of events.sort((a,b) => a.time - b.time)) {
+    const id = line.match(/issue_id=([\w-]+)/)?.[1]
+    if (!id || !Number.isFinite(time)) continue
+    if (line.includes('Starting worker attempt')) {
+      const issue = line.match(/issue_identifier=([A-Z]+-\d+)/)?.[1]
+      if (!issue) continue
+      const run = { issue, start: time, threads: new Set() }
+      runs.push(run)
+      active.set(id, run)
+    } else if (active.has(id)) {
+      const run = active.get(id)
+      if (line.includes('Codex session started')) {
+        const thread = line.match(/session_id=([a-f0-9-]{36})/)?.[1]
+        run.threads.add(thread)
+      } else {
+        run.end = time
+        active.delete(id)
+      }
+    }
+  }
+  return runs
+}
+
+// Standard API prices per million tokens, 2026-12-27. See README.
+function price(model, usage) {
+  if (model !== 'gpt-6.3-astra') return NaN
+  const { input_tokens: input, cached_input_tokens: cached, output_tokens: output,
+    cache_write_input_tokens: writes = 0 } = usage
+  if (writes) return NaN
+  const [fresh, hit, out] = input > 272000 ? [16, .8, 60] : [8, .4, 40]
+  return ((input - cached) * fresh + cached * hit + output * out) / 1e6
+}
+
+export async function usage(file) {
+  let model, total = 0, cost = 0
+  const models = new Set(), efforts = new Set()
+  for await (const line of lines(file)) {
+    if (!line.includes('"turn_context"') && !line.includes('"token_count"')) continue
+    let event
+    try { event = JSON.parse(line) } catch { return }
+    const p = event.payload
+    if (event.type === 'turn_context') {
+      model = p.model
+      models.add(model ?? '?')
+      efforts.add(p.effort ?? '?')
+    }
+    if (event.type !== 'event_msg' || p.type !== 'token_count' || !p.info) continue
+    const { total_token_usage: cumulative, last_token_usage: last } = p.info
+    const next = cumulative.total_tokens
+    // Rate limit notifications can repeat the last cumulative snapshot.
+    if (next === total) continue
+    cost += next - total === last?.total_tokens ? price(model, last) : NaN
+    total = next
+  }
+  if (total) return { models, efforts, total, cost }
+}
+
+export function summarize(runs, sessions, prs) {
+  const issue = runs[0].issue
+  const start = runs[0].start
+  const matches = prs.filter(pr => pr.headRefName === 'symphony/' + issue ||
+    pr.headRefName.startsWith('symphony/' + issue + '-'))
+  const first = key => Math.min(...matches.filter(pr => pr[key]).map(pr => Date.parse(pr[key])))
+  const opened = first('createdAt'), merged = first('mergedAt')
+  const elapsed = (end, from = start) => end >= from ? (end - from) / 1000 : NaN
+  const threads = new Set(runs.flatMap(run => [...run.threads]))
+  const data = [...threads].map(id => sessions.get(id))
+  const labels = key => [...new Set(data.flatMap(s => [...(s?.[key] ?? ['?'])]))].join('/')
+  const sum = key => data.length ? data.reduce((n,s) => n + s?.[key], 0) : NaN
+  return {
+    issue, attempts: runs.length,
+    worker_s: runs.reduce((n,r) => n + elapsed(r.end, r.start), 0),
+    pr: matches.map(pr => '#' + pr.number).join('/'),
+    to_pr_s: elapsed(opened), to_merge_s: elapsed(merged), review_s: elapsed(merged, opened),
+    model: labels('models'), effort: labels('efforts'), tokens: sum('total'), est_usd: sum('cost')
+  }
+}
+
+export function format(rows, csv) {
+  const keys = Object.keys(rows[0])
+  const cells = rows.map(row => keys.map(key => {
+    const value = row[key]
+    if (typeof value === 'string') return value
+    if (!Number.isFinite(value)) return ''
+    if (key === 'est_usd') return value.toFixed(2)
+    if (csv) return String(Math.round(value))
+    if (key === 'tokens') return value.toLocaleString('en-US')
+    if (!key.endsWith('_s')) return String(value)
+    const seconds = Math.round(value)
+    return Math.floor(seconds/60) + 'm' + String(seconds%60).padStart(2,'0') + 's'
+  }))
+  if (csv) return [keys, ...cells].map(row => row.map(v =>
+    /[",\r\n]/.test(v) ? '"' + v.replaceAll('"','""') + '"' : v).join(',')).join('\n')
+  const table = [keys.map(k => k.replace(/_s$/, '')), ...cells]
+  const widths = keys.map((_,i) => Math.max(...table.map(row => row[i].length)))
+  return table.map(row => row.map((v,i) => (v || '-').padEnd(widths[i])).join('  ').trimEnd()).join('\n')
+}
+
+async function main(args) {
+  if (args.some(arg => !['--csv','--offline'].includes(arg))) {
+    console.error('Usage: scripts/symphony-report [--csv] [--offline]')
+    process.exitCode = args.includes('--help') ? 0 : 1
+    return
+  }
+  const dir = join(root, '.symphony/logs/log')
+  const runs = existsSync(dir) ? await attempts(dir) : []
+  if (!runs.length) return console.error('No local Symphony attempts found.')
+  const home = process.env.CODEX_HOME || join(homedir(), '.codex')
+  const ids = new Set(runs.flatMap(run => [...run.threads]))
+  const sessions = new Map()
+  for (const folder of ['sessions','archived_sessions']) {
+    const path = join(home, folder)
+    if (!existsSync(path)) continue
+    for (const file of readdirSync(path, { recursive: true })) {
+      const id = file.match(/([a-f0-9-]{36})\.jsonl$/)?.[1]
+      if (id && ids.has(id)) sessions.set(id, await usage(join(path, file)))
+    }
+  }
+  let prs = []
+  if (!args.includes('--offline')) {
+    try {
+      prs = JSON.parse(execFileSync('gh', ['pr','list','--state','all','--limit','1000',
+        '--json','headRefName,number,createdAt,mergedAt'], {cwd:root, encoding:'utf8', timeout:30000}))
+      if (prs.length === 1000) console.error('Only the latest 1000 PRs were checked.')
+    } catch { console.error('GitHub unavailable. PR and merge times omitted.') }
+  }
+  const rows = Object.values(Object.groupBy(runs, r => r.issue)).map(group => summarize(group, sessions, prs))
+  console.log(format(rows, args.includes('--csv')))
+}
+
+if (resolve(process.argv[1]) === fileURLToPath(import.meta.url)) await main(process.argv.slice(2))
