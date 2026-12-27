@@ -6,6 +6,17 @@ This original AI-generated concept is a visual reference. Build the view,
 text and roster separately. Do not ship the flattened screenshot as the UI.
 The six portraits and health bars illustrate a future milestone.
 
+## Recognizing the party
+
+Give each face a distinctive shape, age, expression and pose at roster size.
+Darun has a dark beard and loose curls, Enna a gold band and lifted chin,
+Magor a broad white beard. Tarek turns in profile with a short crest and
+quiver. Sira faces us in a red headwrap. Korun has a bare scalp, square
+jaw and bronze scales. Use a consistent pixel scale across the set.
+
+Hide names and shuffle the portraits. Check that you can still match all
+six to their original positions without relying on color alone.
+
 ## A turn in the courtyard
 
 Keep the eye level, scale and afternoon sun consistent. Facing north, light
