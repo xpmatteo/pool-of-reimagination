@@ -34,6 +34,22 @@ Use linear_graphql to read the issue and team states. If still Todo, move
 it to In Progress. Stop if it is outside those two active states. Check for
 existing work and review feedback before making changes.
 
+Before implementation, use linear_graphql to find this issue's progress
+comment headed "## Symphony workpad". Read all comment pages if needed.
+Reuse its ID across retries and review cycles. If absent, create it once
+with commentCreate. Edit that same comment with commentUpdate throughout.
+Leave human feedback and unrelated comments intact.
+
+Under "### Plan", write an issue-specific Markdown checklist using
+"- [ ]" and "- [x]" with indented subtasks for substantial steps.
+Under "### Verification", list the acceptance checks and evidence needed.
+Under "### Progress", state the current action and any blockers.
+Publish the initial plan before editing files. Update the comment after
+each meaningful step, when checks pass or fail, and before handoff.
+Only tick completed work. On resume, reconcile the checklist with the
+checkout and PR. Check mutation success and re-read after uncertain writes
+to avoid duplicate comments. Keep updates concise and omit secrets.
+
 Work on branch symphony/{{ issue.identifier }} in this isolated clone.
 Resume local or remote work when present. For new work branch from the
 latest origin/main. Follow AGENTS.md and verify the acceptance criteria.
@@ -41,7 +57,7 @@ latest origin/main. Follow AGENTS.md and verify the acceptance criteria.
 Push only the issue branch and open or update one GitHub pull request
 against main with gh. Summarize the behavior, checks and limitations.
 Keep private Linear content out of the public PR. Record the PR URL and
-evidence on this Linear issue, then move it to In Review. Never merge or
-mark Done. If blocked, record the reason and any local work on the issue
+evidence in the workpad, then move the issue to In Review. Never merge or
+mark Done. If blocked, record the reason and any local work in the workpad
 and move it to In Review for operator attention. Do not retry failed
 mutations without checking the current state first.
