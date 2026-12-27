@@ -18,6 +18,8 @@ agent:
   max_turns: 10
 codex:
   command: codex app-server
+  # Symphony v0.0.3 defaults to a reject object that Codex 0.180 no longer accepts.
+  approval_policy: on-request
   thread_sandbox: workspace-write
   turn_sandbox_policy:
     type: workspaceWrite
