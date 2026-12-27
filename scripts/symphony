@@ -1,0 +1,32 @@
+#!/bin/bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+umask 077
+runtime="$PWD/.symphony"
+label=local.pool-of-reimagination.symphony
+binary=symphony-v0.0.3-macos_arm64
+digest=b85d78b25cd5cacff92424416f6a3af7cafee5d675f56b5cd26d22d601c2026d
+mkdir -p "$runtime"
+case "${1:-run}" in
+  start)
+    launchctl submit -l "$label" -o "$runtime/service.log" -e "$runtime/error.log" -- \
+      /usr/bin/env "PATH=$PATH" "$PWD/scripts/symphony" run
+    exit ;;
+  stop) exec launchctl remove "$label" ;;
+  status) exec curl -fsS http://127.0.0.1:4000/api/v1/state ;;
+  run) ;;
+  *) echo "Usage: scripts/symphony [start|stop|status|run]" >&2; exit 2 ;;
+esac
+if [[ ! -f "$runtime/$binary" ]]; then
+  gh release download v0.0.3 -R openai/symphony -p "$binary" -D "$runtime"
+fi
+(cd "$runtime" && echo "$digest  $binary" | shasum -a 256 -c -)
+chmod +x "$runtime/$binary"
+if [[ -z "${LINEAR_API_KEY:-}" && -f .env ]]; then
+  LINEAR_API_KEY=$(node -e 'process.stdout.write(require("node:util").parseEnv(require("node:fs").readFileSync(".env","utf8")).LINEAR_API_KEY || "")')
+fi
+: "${LINEAR_API_KEY:?Set LINEAR_API_KEY in .env or the environment}"
+export LINEAR_API_KEY
+export SYMPHONY_WORKSPACE_ROOT="$runtime/workspaces"
+exec "$runtime/$binary" --i-understand-that-this-will-be-running-without-the-usual-guardrails \
+  --logs-root "$runtime/logs" --port 4000 "$PWD/WORKFLOW.md"
