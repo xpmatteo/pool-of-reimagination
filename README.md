@@ -6,6 +6,10 @@ The design combines first-person grid exploration, automatic mapping and turn-ba
 
 This project is also an experiment in building a game with [Symphony](https://github.com/openai/symphony). Development is at the planning stage. All code, maps, writing and artwork will be original.
 
+![Exploration concept showing the bronze gates of Lastshore](docs/concept-art/lastshore-north.png)
+
+*Exploration concept, including the future party roster.* See the [game design](docs/GAME_DESIGN.md), [art direction](docs/ART_DIRECTION.md) and [architecture](docs/ARCHITECTURE.md).
+
 ## Running Symphony locally
 
 The launcher targets Apple Silicon Macs. Install Node 22.9 or newer, Git,

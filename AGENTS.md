@@ -1,5 +1,10 @@
 # Pool of Reimagination
 
+Read [game design](docs/GAME_DESIGN.md) and [architecture](docs/ARCHITECTURE.md)
+before implementing a ticket. For visible work read [art direction](docs/ART_DIRECTION.md)
+and inspect the linked concept image. Deliver the issue's scope. The documents
+describe future work too. Report conflicts instead of silently changing the design.
+
 Build an original Bronze Age RPG. Keep code, writing, maps and graphics
 original. Work inside the checkout and keep credentials, runtime data and
 proprietary game files out of commits.
