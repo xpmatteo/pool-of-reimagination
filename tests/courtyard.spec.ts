@@ -16,6 +16,8 @@ for (const viewport of [
     await page.goto('/')
     await page.evaluate(() => document.fonts.ready)
     const scene = page.locator('#scene')
+    await expect(scene).toHaveAttribute('aria-label', 'Lastshore courtyard facing North')
+    await page.context().setOffline(true)
     const captures: Buffer[] = []
 
     for (const [heading, observation] of views) {
@@ -24,8 +26,8 @@ for (const viewport of [
       await expect(page.locator('h1')).toHaveText('Lastshore · Courtyard')
       for (const part of ['#scene', 'section', 'footer', 'p'])
         await expect(page.locator(part)).toBeInViewport({ ratio: 1 })
-      await expect(scene).toHaveJSProperty('width', heading === 'North' ? 1512 : 360)
-      await expect(scene).toHaveJSProperty('height', heading === 'North' ? 1040 : 248)
+      await expect(scene).toHaveJSProperty('width', heading === 'East' ? 1510 : 1512)
+      await expect(scene).toHaveJSProperty('height', heading === 'East' ? 1041 : 1040)
       const capture = await scene.screenshot()
       expect(captures.some((previous) => previous.equals(capture))).toBe(false)
       captures.push(capture)
@@ -42,3 +44,41 @@ for (const viewport of [
     expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBe(viewport.height)
   })
 }
+
+test('rapid offline turns update the painting and observation in the same event', async ({ page }) => {
+  await page.goto('/')
+  await expect(page.locator('strong')).toHaveText('North')
+  await page.context().setOffline(true)
+
+  const mismatches = await page.evaluate((views) => {
+    const scene = document.querySelector<HTMLCanvasElement>('#scene')!
+    const sample = document.createElement('canvas')
+    sample.width = 32
+    sample.height = 24
+    const context = sample.getContext('2d')!
+    function snapshot() {
+      context.clearRect(0, 0, sample.width, sample.height)
+      context.drawImage(scene, 0, 0, sample.width, sample.height)
+      return sample.toDataURL()
+    }
+
+    const paintings: string[] = [snapshot()]
+    const errors: number[] = []
+    let index = 0
+    for (let i = 0; i < 64; i++) {
+      const right = i % 16 < 8
+      window.dispatchEvent(new KeyboardEvent('keydown', { key: right ? 'ArrowRight' : 'ArrowLeft' }))
+      index = (index + (right ? 1 : 3)) % 4
+      const [heading, observation] = views[index]
+      const pixels = snapshot()
+      paintings[index] ??= pixels
+      if (
+        paintings[index] !== pixels ||
+        document.querySelector('strong')!.textContent !== heading ||
+        document.querySelector('p')!.textContent !== observation
+      ) errors.push(i)
+    }
+    return { errors, distinct: new Set(paintings).size }
+  }, views)
+  expect(mismatches).toEqual({ errors: [], distinct: 4 })
+})

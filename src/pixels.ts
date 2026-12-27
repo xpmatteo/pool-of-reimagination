@@ -31,15 +31,5 @@ export function pixels(canvas: HTMLCanvasElement) {
       for (let i = 0; i < cuts.length; i += 2) box(color, cuts[i], y, cuts[i + 1] - cuts[i], 1)
     }
   }
-  // Local seed keeps decorative chips identical on each repaint.
-  let seed = 43
-  function pick(limit: number) {
-    seed = (seed * 16807) % 2147483647
-    return Math.floor((seed / 2147483647) * limit)
-  }
-  function flecks(x: number, y: number, w: number, h: number, count: number) {
-    for (let i = 0; i < count; i++)
-      box(pick(2) ? '#ffecb932' : '#36193329', x + pick(w), y + pick(h), 1 + pick(4), 1 + pick(2))
-  }
-  return { box, oval, line, poly, pick, flecks }
+  return { box, oval, line, poly }
 }
