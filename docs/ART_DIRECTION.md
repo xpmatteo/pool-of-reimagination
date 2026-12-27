@@ -5,6 +5,7 @@
 This original AI-generated concept is a visual reference. Build the view,
 text and roster separately. Do not ship the flattened screenshot as the UI.
 The six portraits and health bars illustrate a future milestone.
+For finished assets use the [art production guide](ART_PRODUCTION.md).
 
 ## Recognizing the party
 

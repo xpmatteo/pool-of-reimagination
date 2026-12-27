@@ -5,6 +5,11 @@ before implementing a ticket. For visible work read [art direction](docs/ART_DIR
 and inspect the linked concept image. Deliver the issue's scope. The documents
 describe future work too. Report conflicts instead of silently changing the design.
 
+For tickets creating or replacing environmental art, portraits or sprites,
+follow the [art production guide](docs/ART_PRODUCTION.md). Use Codex's
+built-in image generation with the approved visual reference. Keep the
+result as a local game asset. Procedural placeholders require explicit scope.
+
 Build an original Bronze Age RPG. Keep code, writing, maps and graphics
 original. Work inside the checkout and keep credentials, runtime data and
 proprietary game files out of commits.
