@@ -41,8 +41,10 @@ Fetch {{ issue.identifier }} with its description, project, team states,
 blockers, attachments and comments. Use the live acceptance criteria.
 Check the project slug ID is f342a134c22d. Stop on a project mismatch.
 
-- Todo — check dependencies again. Leave it alone if any blocker is outside
-  Done, Canceled or Duplicate. Otherwise move it to In Progress.
+- Todo — check dependencies again. Read every page of inverseRelations
+  and check the source issue's state for each blocks relation. Leave Todo
+  unchanged if the check is incomplete or any blocker is outside Done,
+  Canceled or Duplicate. Otherwise move it to In Progress.
 - In Progress — resume from the checkout, workpad and any open PR.
 - Backlog, In Review, Done, Canceled, Duplicate or any other state — exit
   without changing the ticket, checkout or PR.
