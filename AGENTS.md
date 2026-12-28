@@ -22,3 +22,16 @@ Read the relevant documentation and inspect existing work before editing.
 Run the project's preflight command when available. Until it exists, run
 targeted checks and explain what remains unverified. For visible changes,
 exercise the browser and capture evidence. Review the diff before committing.
+
+## Linear access
+
+- In a Symphony session, use the `linear_graphql` tool. The
+  [launcher](scripts/symphony) loads `LINEAR_API_KEY` from the environment
+  or the root `.env` file. Symphony authenticates requests for the worker.
+- Outside Symphony, use Node.js or Python to POST GraphQL queries and
+  variables as JSON to `https://api.linear.app/graphql`. Load
+  `LINEAR_API_KEY` from the environment or the ignored root `.env` file
+  and set the `Authorization` header to the key itself, without a Bearer prefix.
+
+Neither method requires a Linear MCP server or plugin. Never print the key,
+commit it or expose it to the browser.

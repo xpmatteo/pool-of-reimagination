@@ -7,3 +7,4 @@ dist/
 .symphony/
 test-results/
 playwright-report/
+.idea
