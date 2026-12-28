@@ -152,6 +152,8 @@ dialog { width: 23em; font-size: min(2.2vw, 3.6vh); text-align: center }
 #portrait { width: 5em; margin: auto }
 #vitals { margin: .3em }
 .sheet button { font-size: .85em }
+tbody td:first-of-type { word-spacing: .28em }
+tbody s { color: #e19c83; text-decoration-thickness: 2px }
 th { color: #ffba59; font-weight: normal }
 td, th { border-bottom: 1px solid #417071 }
 #results { height: 2.2em; overflow-y: auto; margin-top: .45em }

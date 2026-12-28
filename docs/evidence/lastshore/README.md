@@ -3,7 +3,7 @@
 ![The party at the gate](1440-gate.png)
 
 Use seed 48 and roll six. Open the first portrait and try Search. After
-114 creation dice, the next roll is 18. Taru still has STR 3. Rename Taru
+162 creation dice, the next roll is 79. Taru has STR 5. Rename Taru
 to Ana and move down once. The curls, beard and bronze clasp move with Ana.
 
 | View | 1440 × 900 | 1280 × 720 |

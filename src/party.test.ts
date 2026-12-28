@@ -22,11 +22,20 @@ it('keeps the first weak roll and uses identical dice for individual recruits', 
   const group = party(48, 6)
   const singles = party(48, 1)
   const first = singles.members[0]
-  expect(first).toMatchObject({ hp: 14, power: 6 })
+  expect(first).toMatchObject({ hp: 14, power: 12 })
   expect(first.stats.map(s => s.faces)).toEqual([
-    [1,1,1], [3,6,3], [5,5], [5,5], [1,1,4], [6,5,6], [5,1,1],
+    [1,1,1,3], [6,3,5,5], [5,5,1,1], [4,6,5], [6,5,1,1], [4,5,5,3], [5,3,6,3],
   ])
-  expect(first.stats.map(s => s.total)).toEqual([3,12,16,16,6,17,7])
+  expect(first.stats.map(s => s.total)).toEqual([5,16,11,17,12,14,14])
+  for (const member of group.members) {
+    for (const { trait, faces, dropped, total } of member.stats) {
+      const intelligence = trait === 'INT'
+      expect(faces).toHaveLength(intelligence ? 3 : 4)
+      expect(dropped).toBe(faces.indexOf(Math.min(...faces)))
+      const kept = [...faces].sort((a, b) => a - b).slice(1)
+      expect(total).toBe(kept.reduce((a, b) => a + b) + (intelligence ? 6 : 0))
+    }
+  }
   for (let i = 1; i < 6; i++) singles.recruit()
   expect(singles.members).toEqual(group.members)
   expect(() => singles.recruit()).toThrow()

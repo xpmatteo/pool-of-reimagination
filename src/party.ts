@@ -27,9 +27,12 @@ const skills = { Search: 45, Swim: 30, Bargain: 25 }
 
 function adventurer(roll: Roll, id: number) {
   const stats = traits.map(trait => {
-    const bonus = trait === 'SIZ' || trait === 'INT' ? 6 : 0
-    const faces = Array.from({ length: bonus ? 2 : 3 }, () => roll(6))
-    return { trait, faces, bonus, total: faces.reduce((a, b) => a + b, bonus) }
+    const bonus = trait === 'INT' ? 6 : 0
+    const faces = Array.from({ length: trait === 'INT' ? 3 : 4 }, () => roll(6))
+    const lowest = Math.min(...faces)
+    const dropped = faces.indexOf(lowest)
+    const total = faces.reduce((sum, face) => sum + face, bonus) - lowest
+    return { trait, faces, dropped, bonus, total }
   })
   const [, con, siz, , pow] = stats
   return {
