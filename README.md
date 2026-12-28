@@ -26,7 +26,7 @@ Holding a key does not repeat an action. Walk north through the gates
 to explore the [Old Causeway](docs/evidence/causeway/).
 
 Choose **Roll six adventurers** or recruit one at a time. Select a portrait
-to inspect dice and equipment, rename an adventurer, change marching order
+to inspect trait totals and equipment, rename an adventurer, change marching order
 or roll a skill check. The default seed of 48 reproduces the [rules
 ledger](docs/RULES.md). Checks and recruitment share one dice stream.
 

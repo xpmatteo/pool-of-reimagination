@@ -27,11 +27,10 @@ const skills = { Search: 45, Swim: 30, Bargain: 25 }
 
 function adventurer(roll: Roll, id: number) {
   const stats = traits.map(trait => {
-    const bonus = trait === 'INT' ? 6 : 0
-    const faces = Array.from({ length: trait === 'INT' ? 3 : 4 }, () => roll(6))
-    faces.splice(faces.indexOf(Math.min(...faces)), 1)
-    const total = faces.reduce((sum, face) => sum + face, bonus)
-    return { trait, faces, bonus, total }
+    const addSix = trait === 'SIZ' || trait === 'INT'
+    const dice = Array.from({ length: addSix ? 3 : 4 }, () => roll(6))
+    const total = dice.reduce((sum, die) => sum + die, addSix ? 6 : 0) - Math.min(...dice)
+    return { trait, total }
   })
   const [, con, siz, , pow] = stats
   return {

@@ -22,16 +22,23 @@ it('keeps the first weak roll and uses identical dice for individual recruits', 
   const group = party(48, 6)
   const singles = party(48, 1)
   const first = singles.members[0]
-  expect(first).toMatchObject({ hp: 14, power: 12 })
-  expect(first.stats.map(s => s.faces)).toEqual([
-    [1,1,3], [6,5,5], [5,5,1], [6,5], [6,5,1], [4,5,5], [5,6,3],
+  expect(first).toMatchObject({ hp: 16, power: 16 })
+  expect(first.stats).toEqual([
+    { trait: 'STR', total: 5 },
+    { trait: 'CON', total: 16 },
+    { trait: 'SIZ', total: 16 },
+    { trait: 'INT', total: 16 },
+    { trait: 'POW', total: 16 },
+    { trait: 'DEX', total: 14 },
+    { trait: 'CHA', total: 14 },
   ])
-  expect(first.stats.map(s => s.total)).toEqual([5,16,11,17,12,14,14])
+  const replay = dice(48)
   for (const member of group.members) {
-    for (const { trait, faces, total } of member.stats) {
-      const intelligence = trait === 'INT'
-      expect(faces).toHaveLength(intelligence ? 2 : 3)
-      expect(total).toBe(faces.reduce((a, b) => a + b) + (intelligence ? 6 : 0))
+    for (const { trait, total } of member.stats) {
+      const boosted = trait === 'SIZ' || trait === 'INT'
+      const rolls = Array.from({ length: boosted ? 3 : 4 }, () => replay(6))
+      const kept = rolls.sort((a, b) => a - b).slice(1)
+      expect(total).toBe(kept.reduce((a, b) => a + b) + (boosted ? 6 : 0))
     }
   }
   for (let i = 1; i < 6; i++) singles.recruit()

@@ -29,29 +29,27 @@ at 45% give 37 (success) then 71 (failure).
 
 ## MAT-9 · Roll one adventurer or six
 
-Roll 4d6 for each trait except INT and keep the highest three. For INT,
-roll 3d6 and add 6 to the highest two. In a tie, drop only the first
-occurrence of the lowest die. This house rule replaces the
-previous 3d6 and 2d6 + 6 formulas. Store and display only the retained dice
-in roll order and any fixed bonus. Keep each sum in its slot without swaps,
-rerolls or minimum adjustments. Generate six by repeating single creation
-six times without reseeding. Keep the creation index with the person when
-changing marching order.
+For SIZ and INT, roll 3d6 and add 6 to the highest two. For every other
+trait, roll 4d6 and keep the highest three. This house rule drops exactly
+one die even on a tie. Store and display only the total for each trait.
+Keep each sum in its slot without swaps, rerolls or minimum adjustments.
+Generate six by repeating single creation six times without reseeding.
+Keep the creation index with the person when changing marching order.
 
-**Worked roll, seed 48, first person** (the same first 27 d6 in either mode)
+**Worked roll, seed 48, first person** (the same first 26 d6 in either mode)
 
-| Characteristic | Faces | Total |
-| --- | --- | ---: |
-| STR strength | ~~1~~ 1 1 3 | 5 |
-| CON constitution | 6 ~~3~~ 5 5 | 16 |
-| SIZ size | 5 5 ~~1~~ 1 | 11 |
-| INT intelligence | 6 + ~~4~~ 6 5 | 17 |
-| POW power | 6 5 ~~1~~ 1 | 12 |
-| DEX dexterity | 4 5 5 ~~3~~ | 14 |
-| CHA charisma | 5 ~~3~~ 6 3 | 14 |
+| Characteristic | Total |
+| --- | ---: |
+| STR strength | 5 |
+| CON constitution | 16 |
+| SIZ size | 16 |
+| INT intelligence | 16 |
+| POW power | 16 |
+| DEX dexterity | 14 |
+| CHA charisma | 14 |
 
 Start at full hit points, rounding (CON + SIZ) / 2 up, and full power
-points equal to POW. Here that gives 14 HP and 12 power points. STR stays 5.
+points equal to POW. Here that gives 16 HP and 16 power points. STR stays 5.
 
 For now give everyone the same causeway kit (bronze knife, flax rope,
 clay flask) and final ratings (Search 45%, Swim 30%, Bargain 25%).

@@ -73,9 +73,9 @@ export function roster() {
     order()
     dialog.querySelector('#vitals')!.textContent = `${person.hp} HP · ${person.power} PP`
     dialog.querySelector('#kit')!.textContent = person.kit.join(' · ')
-    dialog.querySelector('tbody')!.innerHTML = person.stats.map(({ trait, faces, bonus, total }) => {
-      return `<tr><th>${trait}</th><td>${bonus ? bonus + ' + ' : ''}${faces.join(' + ')}</td><td>${total}</td></tr>`
-    }).join('')
+    dialog.querySelector('tbody')!.innerHTML = person.stats.map(({ trait, total }) =>
+      `<tr><th>${trait}</th><td>${total}</td></tr>`
+    ).join('')
     const skills = dialog.querySelector('#skills')!
     skills.replaceChildren()
     for (const skill of Object.keys(person.skills) as (keyof Member['skills'])[]) {
