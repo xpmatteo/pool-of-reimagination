@@ -5,6 +5,8 @@ import { causeway, start } from './floor'
 import { perspective } from './perspective'
 import { listen } from './keyboard'
 import { paint, ornament } from './art'
+import { roster } from './roster'
+import { mapPanel } from './mapPanel'
 
 const observations = {
   North: 'Salt clings to the gates above your head.',
@@ -54,13 +56,17 @@ const paintings: Record<Facing, HTMLImageElement> = {
   West: painting('/west.png'),
 }
 const atlas = painting('/causeway.png')
-await Promise.all([...Object.values(paintings), atlas].map(image => image.decode()))
+await Promise.all([...Object.values(paintings), atlas, painting('/portraits.png')].map(image => image.decode()))
 
 let player = start
 ornament()
+roster()
+const visit = mapPanel(causeway)
+visit(player)
 render()
 listen(action => {
   const previous = player
   player = causeway.act(player, action)
+  visit(player)
   render(previous === player)
 })

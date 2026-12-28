@@ -8,7 +8,21 @@
   </head>
   <body>
     <main>
-      <canvas id="scene" width="360" height="248"></canvas>
+      <div class="world">
+        <canvas id="scene" width="360" height="248"></canvas>
+        <div id="map" hidden>
+          <div class="chart"></div>
+          <div class="legend">
+            <h2>Old Causeway</h2>
+            <div>▲ Party · ═ Gate · ▤ Stair · ◆ Note</div>
+            <label>Note on this square
+              <input id="note" maxlength="64" autocomplete="off" placeholder="Write here…">
+            </label>
+            <button id="erase">Erase note</button>
+            <button id="closeMap">Close map</button>
+          </div>
+        </div>
+      </div>
       <section aria-live="polite" aria-atomic="true">
         <h1>Lastshore <span>·</span> Courtyard</h1>
         <strong></strong>
@@ -17,14 +31,42 @@
     </main>
     <aside>
       <canvas class="trim" width="108" height="14" aria-hidden="true"></canvas>
-      <div>
+      <form id="create">
         <canvas id="sun" width="96" height="96" aria-hidden="true"></canvas>
-        <footer>
-          <div><kbd>←</kbd> Turn <kbd>→</kbd></div>
-          <div><kbd>↑</kbd> Walk <kbd>↓</kbd></div>
-        </footer>
-      </div>
+        <h2>Gather your party</h2>
+        <label>Seed <input type="number" min="1" max="2147483646" value="48" required></label>
+        <button value="6">Roll six adventurers</button>
+        <button value="1">Roll one</button>
+      </form>
+      <div id="roster" hidden></div>
+      <footer>
+        <div>← → Turn · ↑ ↓ Walk</div>
+        <button id="toggleMap" aria-expanded="false" aria-controls="map">Map</button>
+      </footer>
       <canvas class="trim" width="108" height="14" aria-hidden="true"></canvas>
     </aside>
+    <dialog aria-label="Adventurer sheet">
+      <div class="heading">
+        <label>Name <input id="name" maxlength="16" required></label>
+        <button id="done">Done</button>
+      </div>
+      <div id="origin"></div>
+      <div class="sheet">
+        <div>
+          <div id="portrait" class="face"></div>
+          <div id="vitals"></div>
+          <button id="earlier">Move up</button>
+          <button id="later">Move down</button>
+        </div>
+        <table>
+          <thead><tr><th>Trait</th><th>Dice</th><th>Total</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div id="kit"></div>
+      <h2>Roll a skill check</h2>
+      <div id="skills"></div>
+      <div id="results" role="log"></div>
+    </dialog>
   </body>
 </html>
