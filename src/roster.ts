@@ -73,11 +73,8 @@ export function roster() {
     order()
     dialog.querySelector('#vitals')!.textContent = `${person.hp} HP · ${person.power} PP`
     dialog.querySelector('#kit')!.textContent = person.kit.join(' · ')
-    dialog.querySelector('tbody')!.innerHTML = person.stats.map(({ trait, faces, dropped, bonus, total }) => {
-      const dice = faces.map((face, i) =>
-        i === dropped ? `<s aria-label="Dropped ${face}">${face}</s>` : face
-      )
-      return `<tr><th>${trait}</th><td>${bonus ? bonus + ' + ' : ''}${dice.join(' ')}</td><td>${total}</td></tr>`
+    dialog.querySelector('tbody')!.innerHTML = person.stats.map(({ trait, faces, bonus, total }) => {
+      return `<tr><th>${trait}</th><td>${bonus ? bonus + ' + ' : ''}${faces.join(' + ')}</td><td>${total}</td></tr>`
     }).join('')
     const skills = dialog.querySelector('#skills')!
     skills.replaceChildren()

@@ -32,8 +32,8 @@ at 45% give 37 (success) then 71 (failure).
 Roll 4d6 for each trait except INT and keep the highest three. For INT,
 roll 3d6 and add 6 to the highest two. In a tie, drop only the first
 occurrence of the lowest die. This house rule replaces the
-previous 3d6 and 2d6 + 6 formulas. Show all rolled faces in roll order and
-strike through the dropped die. Keep each sum in its slot without swaps,
+previous 3d6 and 2d6 + 6 formulas. Store and display only the retained dice
+in roll order and any fixed bonus. Keep each sum in its slot without swaps,
 rerolls or minimum adjustments. Generate six by repeating single creation
 six times without reseeding. Keep the creation index with the person when
 changing marching order.
