@@ -8,7 +8,7 @@ This project is also an experiment in building a game with [Symphony](https://gi
 
 ![Exploration concept showing the bronze gates of Lastshore](docs/concept-art/lastshore-north.png)
 
-*Exploration concept, including the future party roster.* See the [game design](docs/GAME_DESIGN.md), [art direction](docs/ART_DIRECTION.md) and [architecture](docs/ARCHITECTURE.md).
+*Exploration concept.* Compare the [playable roster and map](docs/evidence/lastshore/). See the [game design](docs/GAME_DESIGN.md), [art direction](docs/ART_DIRECTION.md) and [architecture](docs/ARCHITECTURE.md).
 
 ## Playing locally
 
@@ -21,8 +21,18 @@ npm run dev
 ```
 
 Open the local URL printed by Vite. You start facing north. Press ← or → to
-turn a quarter turn in place. Holding a key does not repeat the turn.
-Walking and the party roster are still to come.
+turn a quarter turn in place. Press ↑ to step forward or ↓ to back up.
+Holding a key does not repeat an action. Walk north through the gates
+to explore the [Old Causeway](docs/evidence/causeway/).
+
+Choose **Roll six adventurers** or recruit one at a time. Select a portrait
+to inspect dice and equipment, rename an adventurer, change marching order
+or roll a skill check. The default seed of 48 reproduces the [rules
+ledger](docs/RULES.md). Checks and recruitment share one dice stream.
+
+Open **Map** to see visited ground and add a note on the current square.
+Click outside the note field to resume walking. Reloading starts over.
+The watchtower stair marks the end of this floor.
 
 Run `npm run preflight` to typecheck, run Vitest, build, and check the built
 game in Chromium. Playwright starts its own preview server on port 4173.
@@ -35,7 +45,8 @@ Jersey 10 from Fontsource under the [SIL Open Font License](public/jersey-10-lic
 
 ## Running Symphony locally
 
-The launcher targets Apple Silicon Macs. Install Node 22.9 or newer, Git,
+The launcher targets Apple Silicon Macs. Use a Node version from
+[Playing locally](#playing-locally) so workers can run preflight. Install Git,
 GitHub CLI and Codex CLI. Sign in to gh and Codex and configure Git push
 access. Put `LINEAR_API_KEY=...` in the ignored root `.env` file.
 
@@ -54,6 +65,9 @@ polls every 30 seconds and runs one worker at a time. In Progress is also
 active. Review the PR or blocker in In Review. Return feedback with Todo,
 or merge and mark Done after review. Terminal states can remove the issue
 clone, so check that work is pushed before closing.
+
+See the [courtyard workflow audit](docs/SYMPHONY_AUDIT.md) to check setup
+and rehearse review without starting Symphony.
 
 ### Reporting on Symphony runs
 

@@ -1,0 +1,62 @@
+import { expect, it, vi } from 'vitest'
+import { check, dice, party } from './party'
+
+it('resolves percentile boundaries including automatic failure on 100', () => {
+  for (const [target, last] of [[0, 0], [1, 1], [45, 45], [99, 99], [100, 99]]) {
+    for (const n of [1, 2, 44, 45, 46, 98, 99, 100])
+      expect(check(() => n, 'Search', target).outcome).toBe(n <= last ? 'Success' : 'Failure')
+  }
+})
+
+it('rejects invalid input without advancing and replays the ledger', () => {
+  for (const seed of [0, -1, 2147483647, 1.5, NaN]) expect(() => dice(seed)).toThrow()
+  const roll = vi.fn(dice(48))
+  for (const target of [-1, 101, 2.5, NaN]) expect(() => check(roll, 'Search', target)).toThrow()
+  expect(() => check(roll, ' ', 45)).toThrow()
+  expect(roll).not.toHaveBeenCalled()
+  expect(check(roll, 'Search', 45)).toEqual({ skill: 'Search', target: 45, roll: 37, outcome: 'Success' })
+  expect(check(roll, 'Search', 45).roll).toBe(71)
+})
+
+it('keeps the first weak roll and uses identical dice for individual recruits', () => {
+  const group = party(48, 6)
+  const singles = party(48, 1)
+  const first = singles.members[0]
+  expect(first).toMatchObject({ hp: 14, power: 12 })
+  expect(first.stats.map(s => s.faces)).toEqual([
+    [1,1,3], [6,5,5], [5,5,1], [6,5], [6,5,1], [4,5,5], [5,6,3],
+  ])
+  expect(first.stats.map(s => s.total)).toEqual([5,16,11,17,12,14,14])
+  for (const member of group.members) {
+    for (const { trait, faces, total } of member.stats) {
+      const intelligence = trait === 'INT'
+      expect(faces).toHaveLength(intelligence ? 2 : 3)
+      expect(total).toBe(faces.reduce((a, b) => a + b) + (intelligence ? 6 : 0))
+    }
+  }
+  for (let i = 1; i < 6; i++) singles.recruit()
+  expect(singles.members).toEqual(group.members)
+  expect(() => singles.recruit()).toThrow()
+})
+
+it('replays all sheets and ordered checks across changes of name and position', () => {
+  function run(edit: boolean) {
+    const group = party(87, 6)
+    const [a, b] = group.members
+    const first = group.testSkill(a, 'Search')
+    if (edit) {
+      a.name = 'Ana'
+      group.move(a, 1)
+      expect(group.members[1]).toBe(a)
+    }
+    const events = [first, group.testSkill(b, 'Swim'), group.testSkill(a, 'Bargain')]
+    return { events, sheets: group.members }
+  }
+  expect(run(true)).toEqual(run(true))
+  expect(run(true).events).toEqual(run(false).events)
+})
+
+it('discards the high tail before reducing a percentile roll', () => {
+  // The first state is 2147483646, above the ledger cutoff.
+  expect(dice(739806647)(100)).toBe(41)
+})
