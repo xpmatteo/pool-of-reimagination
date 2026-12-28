@@ -8,6 +8,7 @@ const keys = new Map<string, Action>([
 export function listen(onAction: (action: Action) => void) {
   window.addEventListener('keydown', (event) => {
     if (event.altKey || event.metaKey || event.ctrlKey) return
+    if (event.target instanceof HTMLInputElement || document.querySelector('dialog[open]')) return
     const action = keys.get(event.key)
     if (!action) return
     event.preventDefault()

@@ -62,8 +62,8 @@ six sheets, including the weak first roll.
 Page numbers refer to Chaosium's [Basic Roleplaying: Universal Game Engine
 ORC Content Document](https://www.chaosium.com/content/orclicense/BasicRoleplaying-ORC-Content-Document.pdf).
 The replay algorithm and allocation policy are project decisions.
-The current game only supports turning in the courtyard. All five stages
-below are planned.
+Party creation and ordinary checks are playable. Combat, advancement and
+spell use are planned.
 
 Chaosium identifies [RuneQuest Classic](https://www.chaosium.com/runequest-classic-pdf/)
 as the corrected second edition (RQ2). **Missing source** — the full corrected
@@ -74,11 +74,11 @@ from later editions.
 
 | Stage and BRP section | Implemented / first scope | Temporary deviation | Open question for corrected RQ2 |
 | --- | --- | --- | --- |
-| Creation · Characters, pp. 6–7 | None. Roll seven traits and derive HP and power points. | Fixed skills and kit replace profession allocation. Skip optional redistribution and restarts. | Which human dice, starting skills and HP adjustments apply? |
-| Checks · Skill Rolls and result table, p. 128 | None. Resolve one percentage as pass or fail. | Collapse criticals, specials and fumbles. Omit modifiers, the conditional 5% floor and skills over 100. | Which automatic results and rounding rules govern each grade? |
+| Creation · Characters, pp. 6–7 | Roll seven traits and derive HP and power points. | Fixed skills and kit replace profession allocation. Skip optional redistribution and restarts. | Which human dice, starting skills and HP adjustments apply? |
+| Checks · Skill Rolls and result table, p. 128 | Resolve one percentage as pass or fail. | Collapse criticals, specials and fumbles. Omit modifiers, the conditional 5% floor and skills over 100. | Which automatic results and rounding rules govern each grade? |
 | Combat · Attack and Defense Matrix, p. 147 | None. Log attack, defense, armor and remaining damage to total HP. | Defer the full outcome matrix, strike ranks and location wounds. | How do strike ties, parries and local injuries affect total damage? |
 | Advancement · Making an Experience Roll, p. 138 | None. Mark successful skill use for downtime review. | Defer gains and paid training. | Which uses qualify, when do marks clear and how much can training add? |
-| Magic · Magic, p. 56 | None. Track power points only. | Defer spell rolls, spending, recovery and temple obligations. | How do battle and rune magic differ in access, cost and renewal? |
+| Magic · Magic, p. 56 | Display starting power points only. | Defer spell rolls, spending, recovery and temple obligations. | How do battle and rune magic differ in access, cost and renewal? |
 
 ## Attribution before distribution
 

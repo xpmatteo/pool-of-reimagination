@@ -8,7 +8,7 @@ This project is also an experiment in building a game with [Symphony](https://gi
 
 ![Exploration concept showing the bronze gates of Lastshore](docs/concept-art/lastshore-north.png)
 
-*Exploration concept, including the future party roster.* See the [game design](docs/GAME_DESIGN.md), [art direction](docs/ART_DIRECTION.md) and [architecture](docs/ARCHITECTURE.md).
+*Exploration concept.* Compare the [playable roster and map](docs/evidence/lastshore/). See the [game design](docs/GAME_DESIGN.md), [art direction](docs/ART_DIRECTION.md) and [architecture](docs/ARCHITECTURE.md).
 
 ## Playing locally
 
@@ -24,6 +24,15 @@ Open the local URL printed by Vite. You start facing north. Press ← or → to
 turn a quarter turn in place. Press ↑ to step forward or ↓ to back up.
 Holding a key does not repeat an action. Walk north through the gates
 to explore the [Old Causeway](docs/evidence/causeway/).
+
+Choose **Roll six adventurers** or recruit one at a time. Select a portrait
+to inspect dice and equipment, rename an adventurer, change marching order
+or roll a skill check. The default seed of 48 reproduces the [rules
+ledger](docs/RULES.md). Checks and recruitment share one dice stream.
+
+Open **Map** to see visited ground and add a note on the current square.
+Click outside the note field to resume walking. Reloading starts over.
+The watchtower stair marks the end of this floor.
 
 Run `npm run preflight` to typecheck, run Vitest, build, and check the built
 game in Chromium. Playwright starts its own preview server on port 4173.
