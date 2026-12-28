@@ -21,8 +21,9 @@ npm run dev
 ```
 
 Open the local URL printed by Vite. You start facing north. Press ← or → to
-turn a quarter turn in place. Holding a key does not repeat the turn.
-Walking and the party roster are still to come.
+turn a quarter turn in place. Press ↑ to step forward or ↓ to back up.
+Holding a key does not repeat an action. Walk north through the gates
+to explore the [Old Causeway](docs/evidence/causeway/).
 
 Run `npm run preflight` to typecheck, run Vitest, build, and check the built
 game in Chromium. Playwright starts its own preview server on port 4173.
